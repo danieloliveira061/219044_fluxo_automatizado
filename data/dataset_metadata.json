@@ -1,0 +1,20 @@
+{
+  "dataset_name": "UCS Oil and Gas Well",
+  "source_csv": "/home/ubuntu/219044_fluxo_automatizado/data/data.csv",
+  "source_url": "https://www.sciencedirect.com/science/article/pii/S1875510021000238",
+  "license": "",
+  "target": "UCS (Mpa)",
+  "features": [
+    "Nano-silica (% BWOC)",
+    "Nano-alumina (% BWOC)",
+    "Nano-titanium dioxide (% BWOC)",
+    "Density (g/cm3)",
+    "Temperature (°C)"
+  ],
+  "n_rows_original": 195,
+  "n_rows_used": 195,
+  "n_rows_dropped_missing": 0,
+  "n_features": 5,
+  "selection_rationale": "Teste de fumaca do pipeline com o dataset ja versionado.",
+  "generated_at": "2026-11-27T14:49:10.596989+00:00"
+}

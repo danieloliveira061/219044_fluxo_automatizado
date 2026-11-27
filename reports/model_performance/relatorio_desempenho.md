@@ -3,7 +3,7 @@
 **Dataset:** UCS Oil and Gas Well  
 **Alvo:** UCS (Mpa)  
 **Protocolo:** KFold(n_splits=5, shuffle=True), aplicado somente ao treino; 5 repetições com sementes distintas; holdout de 25% gerado independentemente em cada repetição.  
-**Data de geração dos resultados:** 2026-11-27T14:13:28.281879+00:00  
+**Data de geração dos resultados:** 2026-11-27T14:49:18.503454+00:00  
 **Versão do scikit-learn:** 1.9.1
 
 ## Resumo executivo

@@ -214,7 +214,7 @@
       "metric": "r2",
       "model_a": "knn",
       "model_b": "random_forest",
-      "median_diff_a_favor": -0.04450369395715181,
+      "median_diff_a_favor": -0.04450369395715159,
       "statistic": 74.0,
       "p_raw": 0.01597297191619873,
       "p_holm": 0.06389188766479492
@@ -223,7 +223,7 @@
       "metric": "r2",
       "model_a": "svc",
       "model_b": "random_forest",
-      "median_diff_a_favor": -0.05172248640886823,
+      "median_diff_a_favor": -0.05172248640886812,
       "statistic": 13.0,
       "p_raw": 5.245208740234375e-06,
       "p_holm": 3.147125244140625e-05
@@ -250,7 +250,7 @@
       "metric": "rmse",
       "model_a": "linear",
       "model_b": "random_forest",
-      "median_diff_a_favor": -0.005195078964956634,
+      "median_diff_a_favor": -0.005195078964956412,
       "statistic": 130.0,
       "p_raw": 0.39571136236190796,
       "p_holm": 0.39571136236190796
@@ -268,7 +268,7 @@
       "metric": "rmse",
       "model_a": "knn",
       "model_b": "random_forest",
-      "median_diff_a_favor": -0.13493942217984323,
+      "median_diff_a_favor": -0.134939422179843,
       "statistic": 75.0,
       "p_raw": 0.017312347888946533,
       "p_holm": 0.0519370436668396
@@ -304,7 +304,7 @@
       "metric": "mape_percent",
       "model_a": "linear",
       "model_b": "random_forest",
-      "median_diff_a_favor": -0.09158716304458192,
+      "median_diff_a_favor": -0.09158716304457837,
       "statistic": 133.0,
       "p_raw": 0.4418373703956604,
       "p_holm": 0.4418373703956604
@@ -322,7 +322,7 @@
       "metric": "mape_percent",
       "model_a": "knn",
       "model_b": "random_forest",
-      "median_diff_a_favor": -0.371806528262252,
+      "median_diff_a_favor": -0.3718065282622529,
       "statistic": 91.0,
       "p_raw": 0.055070459842681885,
       "p_holm": 0.16521137952804565
@@ -331,7 +331,7 @@
       "metric": "mape_percent",
       "model_a": "svc",
       "model_b": "random_forest",
-      "median_diff_a_favor": -0.5697013181202548,
+      "median_diff_a_favor": -0.5697013181202539,
       "statistic": 21.0,
       "p_raw": 2.664327621459961e-05,
       "p_holm": 0.00013321638107299805
@@ -358,7 +358,7 @@
       "metric": "mae",
       "model_a": "linear",
       "model_b": "random_forest",
-      "median_diff_a_favor": -0.027629524073759404,
+      "median_diff_a_favor": -0.027629524073759848,
       "statistic": 108.0,
       "p_raw": 0.14847958087921143,
       "p_holm": 0.29695916175842285
@@ -376,7 +376,7 @@
       "metric": "mae",
       "model_a": "knn",
       "model_b": "random_forest",
-      "median_diff_a_favor": -0.09283218390803305,
+      "median_diff_a_favor": -0.0928321839080326,
       "statistic": 86.0,
       "p_raw": 0.03933870792388916,
       "p_holm": 0.11801612377166748
