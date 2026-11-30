@@ -1,9 +1,9 @@
 # -*- coding: utf-8 -*-
-"""Leitura padronizada dos dados: UCS Oil and Gas Well.
+"""Leitura padronizada dos dados: Chilan forest micrometeorology (daily, 2016-2019).
 
-Arquivo gerado por automation/prepare_dataset.py em 2026-11-27T14:49:10.596989+00:00.
-Fonte: https://www.sciencedirect.com/science/article/pii/S1875510021000238
-Alvo: UCS (Mpa)
+Arquivo gerado por automation/prepare_dataset.py em 2026-11-30T11:14:57.869278+00:00.
+Fonte: https://doi.org/10.5281/zenodo.24301551
+Alvo: rel_humidity_pct
 """
 
 from pathlib import Path
@@ -12,10 +12,10 @@ import numpy as np
 import pandas as pd
 from sklearn.model_selection import train_test_split
 
-TARGET = 'UCS (Mpa)'
-FEATURES = ['Nano-silica (% BWOC)', 'Nano-alumina (% BWOC)', 'Nano-titanium dioxide (% BWOC)', 'Density (g/cm3)', 'Temperature (°C)']
-DATASET_NAME = 'UCS Oil and Gas Well'
-SOURCE_URL = 'https://www.sciencedirect.com/science/article/pii/S1875510021000238'
+TARGET = 'rel_humidity_pct'
+FEATURES = ['month', 'par_umol_m2_s', 'precipitation_mm', 'wind_speed_m_s', 'air_temp_c']
+DATASET_NAME = 'Chilan forest micrometeorology (daily, 2016-2019)'
+SOURCE_URL = 'https://doi.org/10.5281/zenodo.24301551'
 
 
 def read_data(path="data/data.csv", test_size=0.25, random_state=42):
