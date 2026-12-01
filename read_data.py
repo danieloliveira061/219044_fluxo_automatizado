@@ -1,9 +1,9 @@
 # -*- coding: utf-8 -*-
-"""Leitura padronizada dos dados: Chilan forest micrometeorology (daily, 2016-2019).
+"""Leitura padronizada dos dados: Chupicuaro ceramics pXRF elemental analysis (Mexico).
 
-Arquivo gerado por automation/prepare_dataset.py em 2026-11-30T11:14:57.869278+00:00.
-Fonte: https://doi.org/10.5281/zenodo.24301551
-Alvo: rel_humidity_pct
+Arquivo gerado por automation/prepare_dataset.py em 2026-12-01T11:17:40.011773+00:00.
+Fonte: https://doi.org/10.5281/zenodo.15773850
+Alvo: Fe
 """
 
 from pathlib import Path
@@ -12,10 +12,10 @@ import numpy as np
 import pandas as pd
 from sklearn.model_selection import train_test_split
 
-TARGET = 'rel_humidity_pct'
-FEATURES = ['month', 'par_umol_m2_s', 'precipitation_mm', 'wind_speed_m_s', 'air_temp_c']
-DATASET_NAME = 'Chilan forest micrometeorology (daily, 2016-2019)'
-SOURCE_URL = 'https://doi.org/10.5281/zenodo.24301551'
+TARGET = 'Fe'
+FEATURES = ['Al', 'Si', 'K', 'Ca', 'Ti', 'Mn', 'Ni', 'Cu', 'Zn', 'Rb', 'Sr', 'Zr']
+DATASET_NAME = 'Chupicuaro ceramics pXRF elemental analysis (Mexico)'
+SOURCE_URL = 'https://doi.org/10.5281/zenodo.15773850'
 
 
 def read_data(path="data/data.csv", test_size=0.25, random_state=42):
