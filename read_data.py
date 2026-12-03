@@ -1,9 +1,9 @@
 # -*- coding: utf-8 -*-
-"""Leitura padronizada dos dados: Chupicuaro ceramics pXRF elemental analysis (Mexico).
+"""Leitura padronizada dos dados: Cropland abandonment biodiversity — fragmentation metrics (patch area).
 
-Arquivo gerado por automation/prepare_dataset.py em 2026-12-01T11:17:40.011773+00:00.
-Fonte: https://doi.org/10.5281/zenodo.15773850
-Alvo: Fe
+Arquivo gerado por automation/prepare_dataset.py em 2026-12-02T11:15:05.639272+00:00.
+Fonte: https://zenodo.org/records/13766321
+Alvo: patch_area_mean
 """
 
 from pathlib import Path
@@ -12,10 +12,10 @@ import numpy as np
 import pandas as pd
 from sklearn.model_selection import train_test_split
 
-TARGET = 'Fe'
-FEATURES = ['Al', 'Si', 'K', 'Ca', 'Ti', 'Mn', 'Ni', 'Cu', 'Zn', 'Rb', 'Sr', 'Zr']
-DATASET_NAME = 'Chupicuaro ceramics pXRF elemental analysis (Mexico)'
-SOURCE_URL = 'https://doi.org/10.5281/zenodo.15773850'
+TARGET = 'patch_area_mean'
+FEATURES = ['year', 'class_2', 'class_3', 'class_4', 'site_bosnia_herzegovina', 'site_chongqing', 'site_goias', 'site_iraq', 'site_mato_grosso', 'site_nebraska', 'site_orenburg', 'site_shaanxi', 'site_volgograd', 'site_wisconsin']
+DATASET_NAME = 'Cropland abandonment biodiversity — fragmentation metrics (patch area)'
+SOURCE_URL = 'https://zenodo.org/records/13766321'
 
 
 def read_data(path="data/data.csv", test_size=0.25, random_state=42):
