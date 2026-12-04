@@ -1,9 +1,9 @@
 # -*- coding: utf-8 -*-
-"""Leitura padronizada dos dados: Cropland abandonment biodiversity — fragmentation metrics (patch area).
+"""Leitura padronizada dos dados: Carbon Sequestration and Nutrient Accumulation in River-Dominated Tidal Marshes, Georgia.
 
-Arquivo gerado por automation/prepare_dataset.py em 2026-12-02T11:15:05.639272+00:00.
-Fonte: https://zenodo.org/records/13766321
-Alvo: patch_area_mean
+Arquivo gerado por automation/prepare_dataset.py em 2026-12-03T11:25:59.535339+00:00.
+Fonte: https://doi.org/10.25573/serc.24518755
+Alvo: fraction_carbon
 """
 
 from pathlib import Path
@@ -12,10 +12,10 @@ import numpy as np
 import pandas as pd
 from sklearn.model_selection import train_test_split
 
-TARGET = 'patch_area_mean'
-FEATURES = ['year', 'class_2', 'class_3', 'class_4', 'site_bosnia_herzegovina', 'site_chongqing', 'site_goias', 'site_iraq', 'site_mato_grosso', 'site_nebraska', 'site_orenburg', 'site_shaanxi', 'site_volgograd', 'site_wisconsin']
-DATASET_NAME = 'Cropland abandonment biodiversity — fragmentation metrics (patch area)'
-SOURCE_URL = 'https://zenodo.org/records/13766321'
+TARGET = 'fraction_carbon'
+FEATURES = ['depth_mid', 'dry_bulk_density', 'fraction_nitrogen', 'cs137_activity', 'total_pb210_activity', 'P', 'site_Oge', 'site_Sat']
+DATASET_NAME = 'Carbon Sequestration and Nutrient Accumulation in River-Dominated Tidal Marshes, Georgia'
+SOURCE_URL = 'https://doi.org/10.25573/serc.24518755'
 
 
 def read_data(path="data/data.csv", test_size=0.25, random_state=42):

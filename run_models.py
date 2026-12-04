@@ -27,14 +27,14 @@ from sklearn.pipeline import make_pipeline
 from sklearn.preprocessing import StandardScaler
 from sklearn.svm import SVR
 
-from read_data import read_data
+from read_data import DATASET_NAME, TARGET, read_data
 
 
 def metricas(y_true: np.ndarray, y_pred: np.ndarray) -> dict[str, float]:
     """Calcula metricas de regressao, incluindo MAPE em percentual."""
     y_true = np.asarray(y_true, dtype=float).reshape(-1)
     y_pred = np.asarray(y_pred, dtype=float).reshape(-1)
-    # UCS e positiva; epsilon previne divisao por zero em dados futuros.
+    # Epsilon previne divisao por zero para qualquer alvo.
     denominador = np.maximum(np.abs(y_true), np.finfo(float).eps)
     return {
         "r2": float(r2_score(y_true, y_pred)),
@@ -81,8 +81,8 @@ def executar(data_path: str, output_path: str, master_seed: int, repeats: int,
         "metadata": {
             "created_utc": datetime.now(timezone.utc).isoformat(),
             "dataset_path": str(Path(data_path).resolve()),
-            "dataset_name": "UCS Oil and Gas Well",
-            "target": "UCS (Mpa)",
+            "dataset_name": DATASET_NAME,
+            "target": TARGET,
             "master_seed": master_seed,
             "repeat_seeds": seeds,
             "repeats": repeats,
@@ -91,9 +91,9 @@ def executar(data_path: str, output_path: str, master_seed: int, repeats: int,
             "test_protocol": "Holdout independente criado por read_data em cada repeticao; nao usado na CV.",
             "metrics": {
                 "r2": "Coeficiente de determinacao (maior e melhor; pode ser negativo).",
-                "rmse": "Raiz do erro quadratico medio, na unidade da UCS (menor e melhor).",
+                "rmse": "Raiz do erro quadratico medio, na unidade do alvo (menor e melhor).",
                 "mape_percent": "Erro percentual absoluto medio, em porcentagem (menor e melhor).",
-                "mae": "Erro absoluto medio, na unidade da UCS (menor e melhor).",
+                "mae": "Erro absoluto medio, na unidade do alvo (menor e melhor).",
             },
             "python_version": platform.python_version(),
             "numpy_version": np.__version__,
