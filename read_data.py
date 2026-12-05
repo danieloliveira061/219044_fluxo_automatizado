@@ -1,9 +1,9 @@
 # -*- coding: utf-8 -*-
-"""Leitura padronizada dos dados: Carbon Sequestration and Nutrient Accumulation in River-Dominated Tidal Marshes, Georgia.
+"""Leitura padronizada dos dados: Coastal wetland redox potential monitoring, Maryland (2022).
 
-Arquivo gerado por automation/prepare_dataset.py em 2026-12-03T11:25:59.535339+00:00.
-Fonte: https://doi.org/10.25573/serc.24518755
-Alvo: fraction_carbon
+Arquivo gerado por automation/prepare_dataset.py em 2026-12-04T11:15:18.008035+00:00.
+Fonte: https://doi.org/10.25573/serc.26484784
+Alvo: redox_mV_adj
 """
 
 from pathlib import Path
@@ -12,10 +12,10 @@ import numpy as np
 import pandas as pd
 from sklearn.model_selection import train_test_split
 
-TARGET = 'fraction_carbon'
-FEATURES = ['depth_mid', 'dry_bulk_density', 'fraction_nitrogen', 'cs137_activity', 'total_pb210_activity', 'P', 'site_Oge', 'site_Sat']
-DATASET_NAME = 'Carbon Sequestration and Nutrient Accumulation in River-Dominated Tidal Marshes, Georgia'
-SOURCE_URL = 'https://doi.org/10.25573/serc.24518755'
+TARGET = 'redox_mV_adj'
+FEATURES = ['doy_sin', 'doy_cos', 'minute_of_day', 'Plot_320', 'Plot_330', 'Multiplexer_AM8', 'ProbeID_2', 'ProbeID_3', 'ProbeID_4', 'ProbeID_5', 'ProbeID_6', 'ProbeID_7', 'ProbeID_8', 'ProbeID_9', 'ProbeID_10', 'ProbeID_11', 'ProbeID_12', 'Depth_5 cm']
+DATASET_NAME = 'Coastal wetland redox potential monitoring, Maryland (2022)'
+SOURCE_URL = 'https://doi.org/10.25573/serc.26484784'
 
 
 def read_data(path="data/data.csv", test_size=0.25, random_state=42):
