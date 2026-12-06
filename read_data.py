@@ -1,9 +1,9 @@
 # -*- coding: utf-8 -*-
-"""Leitura padronizada dos dados: Coastal wetland redox potential monitoring, Maryland (2022).
+"""Leitura padronizada dos dados: Fungal genome size and ecological strategies (2023).
 
-Arquivo gerado por automation/prepare_dataset.py em 2026-12-04T11:15:18.008035+00:00.
-Fonte: https://doi.org/10.25573/serc.26484784
-Alvo: redox_mV_adj
+Arquivo gerado por automation/prepare_dataset.py em 2026-12-05T11:18:39.134830+00:00.
+Fonte: https://doi.org/10.6084/m9.figshare.20277759.v5
+Alvo: log10_GS
 """
 
 from pathlib import Path
@@ -12,10 +12,10 @@ import numpy as np
 import pandas as pd
 from sklearn.model_selection import train_test_split
 
-TARGET = 'redox_mV_adj'
-FEATURES = ['doy_sin', 'doy_cos', 'minute_of_day', 'Plot_320', 'Plot_330', 'Multiplexer_AM8', 'ProbeID_2', 'ProbeID_3', 'ProbeID_4', 'ProbeID_5', 'ProbeID_6', 'ProbeID_7', 'ProbeID_8', 'ProbeID_9', 'ProbeID_10', 'ProbeID_11', 'ProbeID_12', 'Depth_5 cm']
-DATASET_NAME = 'Coastal wetland redox potential monitoring, Maryland (2022)'
-SOURCE_URL = 'https://doi.org/10.25573/serc.26484784'
+TARGET = 'log10_GS'
+FEATURES = ['Life_style_free-living', 'Life_style_obligate', 'simpleFunct_Insect Pathogen', 'simpleFunct_Lichen Fungi', 'simpleFunct_Plant AMF', 'simpleFunct_Plant Ectomycorrhizal', 'simpleFunct_Plant Endophyte', 'simpleFunct_Plant Necrotrophic Pathogen', 'simpleFunct_Plant Pathogen Mildew', 'simpleFunct_Plant Pathogen Rust', 'simpleFunct_Plant Pathogen Smut', 'simpleFunct_Plant Pathogen undefined', 'simpleFunct_Saprotroph']
+DATASET_NAME = 'Fungal genome size and ecological strategies (2023)'
+SOURCE_URL = 'https://doi.org/10.6084/m9.figshare.20277759.v5'
 
 
 def read_data(path="data/data.csv", test_size=0.25, random_state=42):
