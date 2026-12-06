@@ -1,14 +1,14 @@
 # Relatório de desempenho dos modelos de regressão
 
-**Dataset:** Fungal genome size and ecological strategies (2023)  
-**Alvo:** log10_GS  
+**Dataset:** Crescimento individual de caules em floresta de Santa Cruz (censos FERP2–FERP3)  
+**Alvo:** dsh3_mean  
 **Protocolo:** KFold(n_splits=5, shuffle=True), aplicado somente ao treino; 5 repetições com sementes distintas; holdout de 25% gerado independentemente em cada repetição.  
-**Data de geração dos resultados:** 2026-12-05T11:19:05.336802+00:00  
+**Data de geração dos resultados:** 2026-12-06T11:33:16.262154+00:00  
 **Versão do scikit-learn:** 1.9.1
 
 ## Resumo executivo
 
-Foram comparados quatro regressores. Na validação cruzada, **Random Forest** obteve o maior índice composto médio (68.00/100). No holdout repetido, **Regressão linear** liderou o índice composto (71.67/100). O índice agrega R², RMSE, MAPE e MAE com pesos iguais, por ranking dentro de cada partição. Os resultados holdout e CV são apresentados separadamente; não devem ser interpretados como uma única amostra independente.
+Foram comparados quatro regressores. Na validação cruzada, **Regressão linear** obteve o maior índice composto médio (84.67/100). No holdout repetido, **Regressão linear** liderou o índice composto (85.00/100). O índice agrega R², RMSE, MAPE e MAE com pesos iguais, por ranking dentro de cada partição. Os resultados holdout e CV são apresentados separadamente; não devem ser interpretados como uma única amostra independente.
 
 ## Métodos
 
@@ -30,10 +30,10 @@ Foi aplicado o teste de Friedman para comparação global de múltiplos modelos 
 
 | Modelo | R² | RMSE | MAPE (%) | MAE | Índice composto (0–100) |
 |---|---:|---:|---:|---:|---:|
-| Regressão linear | 0.231 ± 0.047 | 0.260 ± 0.018 | 12.896 ± 0.555 | 0.186 ± 0.010 | 59.67 ± 22.14 |
-| KNN | 0.184 ± 0.077 | 0.267 ± 0.020 | 13.504 ± 0.961 | 0.195 ± 0.014 | 16.67 ± 22.69 |
-| SVR (RBF) | 0.214 ± 0.048 | 0.263 ± 0.020 | 12.894 ± 0.612 | 0.184 ± 0.010 | 55.67 ± 25.99 |
-| Random Forest | 0.232 ± 0.047 | 0.259 ± 0.018 | 12.888 ± 0.561 | 0.186 ± 0.010 | 68.00 ± 21.20 |
+| Regressão linear | 0.992 ± 0.001 | 17.517 ± 1.346 | 18.904 ± 0.377 | 9.518 ± 0.239 | 84.67 ± 5.20 |
+| KNN | 0.983 ± 0.003 | 26.457 ± 2.600 | 25.164 ± 0.497 | 13.871 ± 0.388 | 33.33 ± 0.00 |
+| SVR (RBF) | 0.612 ± 0.031 | 125.902 ± 8.767 | 35.716 ± 0.930 | 39.487 ± 1.828 | 0.00 ± 0.00 |
+| Random Forest | 0.991 ± 0.002 | 19.120 ± 2.493 | 16.448 ± 0.351 | 9.385 ± 0.284 | 82.00 ± 5.20 |
 
 ![Comparação de métricas na validação cruzada](figures/cv_metricas.png)
 
@@ -41,10 +41,10 @@ Foi aplicado o teste de Friedman para comparação global de múltiplos modelos 
 
 | Modelo | R² | RMSE | MAPE (%) | MAE | Índice composto (0–100) |
 |---|---:|---:|---:|---:|---:|
-| Regressão linear | 0.270 ± 0.029 | 0.260 ± 0.005 | 12.786 ± 0.319 | 0.187 ± 0.004 | 71.67 ± 17.28 |
-| KNN | 0.208 ± 0.058 | 0.270 ± 0.006 | 13.433 ± 0.903 | 0.196 ± 0.019 | 11.67 ± 18.26 |
-| SVR (RBF) | 0.256 ± 0.031 | 0.262 ± 0.007 | 12.746 ± 0.380 | 0.184 ± 0.004 | 65.00 ± 22.36 |
-| Random Forest | 0.269 ± 0.030 | 0.260 ± 0.005 | 12.791 ± 0.321 | 0.187 ± 0.004 | 51.67 ± 21.57 |
+| Regressão linear | 0.993 ± 0.000 | 17.339 ± 0.888 | 18.842 ± 0.376 | 9.459 ± 0.170 | 85.00 ± 3.73 |
+| KNN | 0.984 ± 0.002 | 26.566 ± 2.094 | 24.005 ± 0.529 | 13.301 ± 0.255 | 33.33 ± 0.00 |
+| SVR (RBF) | 0.664 ± 0.019 | 120.491 ± 5.829 | 32.211 ± 0.727 | 35.285 ± 1.146 | 0.00 ± 0.00 |
+| Random Forest | 0.991 ± 0.002 | 19.513 ± 2.407 | 16.312 ± 0.452 | 9.319 ± 0.121 | 81.67 ± 3.73 |
 
 ![Comparação de métricas no holdout](figures/holdout_metricas.png)
 
@@ -56,46 +56,46 @@ Foi aplicado o teste de Friedman para comparação global de múltiplos modelos 
 
 | Métrica | Friedman χ² | gl | p-valor | n pareado |
 |---|---:|---:|---:|---:|
-| R² | 27.336 | 3 | 5.006e-06 | 25 |
-| RMSE | 27.336 | 3 | 5.006e-06 | 25 |
-| MAPE (%) | 38.424 | 3 | 2.299e-08 | 25 |
-| MAE | 39.672 | 3 | 1.25e-08 | 25 |
-| Índice composto | 31.049 | 3 | 8.299e-07 | 25 |
+| R² | 73.848 | 3 | 6.397e-16 | 25 |
+| RMSE | 73.848 | 3 | 6.397e-16 | 25 |
+| MAPE (%) | 75.000 | 3 | 3.623e-16 | 25 |
+| MAE | 69.528 | 3 | 5.387e-15 | 25 |
+| Índice composto | 73.060 | 3 | 9.435e-16 | 25 |
 
 ## Comparações pareadas post-hoc
 
 | Métrica | Comparação | Diferença mediana* | p bruto | p Holm |
 |---|---|---:|---:|---:|
-| R² | Regressão linear vs. KNN | 0.0271 | 8.166e-06 | 4.083e-05 |
-| R² | Regressão linear vs. SVR (RBF) | 0.0148 | 0.000103 | 0.000309 |
-| R² | Regressão linear vs. Random Forest | -0.0009 | 0.03934 | 0.07868 |
-| R² | KNN vs. SVR (RBF) | -0.0164 | 0.07548 | 0.07868 |
-| R² | KNN vs. Random Forest | -0.0283 | 6.557e-06 | 3.934e-05 |
-| R² | SVR (RBF) vs. Random Forest | -0.0151 | 4.542e-05 | 0.0001817 |
-| RMSE | Regressão linear vs. KNN | 0.0050 | 8.166e-06 | 4.083e-05 |
-| RMSE | Regressão linear vs. SVR (RBF) | 0.0026 | 0.000103 | 0.000309 |
-| RMSE | Regressão linear vs. Random Forest | -0.0001 | 0.05158 | 0.1032 |
-| RMSE | KNN vs. SVR (RBF) | -0.0026 | 0.07548 | 0.1032 |
-| RMSE | KNN vs. Random Forest | -0.0049 | 5.245e-06 | 3.147e-05 |
-| RMSE | SVR (RBF) vs. Random Forest | -0.0023 | 3.815e-05 | 0.0001526 |
-| MAPE (%) | Regressão linear vs. KNN | 0.2661 | 5.96e-07 | 2.98e-06 |
-| MAPE (%) | Regressão linear vs. SVR (RBF) | -0.0060 | 0.874 | 1 |
-| MAPE (%) | Regressão linear vs. Random Forest | -0.0056 | 0.1073 | 0.3219 |
-| MAPE (%) | KNN vs. SVR (RBF) | -0.2654 | 5.96e-07 | 2.98e-06 |
-| MAPE (%) | KNN vs. Random Forest | -0.2690 | 2.98e-07 | 1.788e-06 |
-| MAPE (%) | SVR (RBF) vs. Random Forest | 0.0084 | 0.9158 | 1 |
-| MAE | Regressão linear vs. KNN | 0.0068 | 7.498e-05 | 0.0002249 |
-| MAE | Regressão linear vs. SVR (RBF) | -0.0025 | 5.96e-07 | 2.98e-06 |
-| MAE | Regressão linear vs. Random Forest | -0.0001 | 0.09032 | 0.09032 |
-| MAE | KNN vs. SVR (RBF) | -0.0083 | 4.172e-07 | 2.503e-06 |
-| MAE | KNN vs. Random Forest | -0.0069 | 7.498e-05 | 0.0002249 |
-| MAE | SVR (RBF) vs. Random Forest | 0.0022 | 8.345e-07 | 3.338e-06 |
-| Índice composto | Regressão linear vs. KNN | 50.0000 | 0.0002928 | 0.001464 |
-| Índice composto | Regressão linear vs. SVR (RBF) | 16.6667 | 0.5199 | 1 |
-| Índice composto | Regressão linear vs. Random Forest | -33.3333 | 0.509 | 1 |
-| Índice composto | KNN vs. SVR (RBF) | -41.6667 | 0.0007759 | 0.003103 |
-| Índice composto | KNN vs. Random Forest | -50.0000 | 3.429e-05 | 0.0002058 |
-| Índice composto | SVR (RBF) vs. Random Forest | -16.6667 | 0.1278 | 0.3833 |
+| R² | Regressão linear vs. KNN | 0.0087 | 5.96e-08 | 3.576e-07 |
+| R² | Regressão linear vs. SVR (RBF) | 0.3872 | 5.96e-08 | 3.576e-07 |
+| R² | Regressão linear vs. Random Forest | 0.0007 | 1.192e-07 | 3.576e-07 |
+| R² | KNN vs. SVR (RBF) | 0.3776 | 5.96e-08 | 3.576e-07 |
+| R² | KNN vs. Random Forest | -0.0082 | 5.96e-08 | 3.576e-07 |
+| R² | SVR (RBF) vs. Random Forest | -0.3867 | 5.96e-08 | 3.576e-07 |
+| RMSE | Regressão linear vs. KNN | 8.4585 | 5.96e-08 | 3.576e-07 |
+| RMSE | Regressão linear vs. SVR (RBF) | 107.6847 | 5.96e-08 | 3.576e-07 |
+| RMSE | Regressão linear vs. Random Forest | 0.8920 | 1.192e-07 | 3.576e-07 |
+| RMSE | KNN vs. SVR (RBF) | 99.5556 | 5.96e-08 | 3.576e-07 |
+| RMSE | KNN vs. Random Forest | -7.0345 | 5.96e-08 | 3.576e-07 |
+| RMSE | SVR (RBF) vs. Random Forest | -106.8237 | 5.96e-08 | 3.576e-07 |
+| MAPE (%) | Regressão linear vs. KNN | 6.2444 | 5.96e-08 | 3.576e-07 |
+| MAPE (%) | Regressão linear vs. SVR (RBF) | 16.8390 | 5.96e-08 | 3.576e-07 |
+| MAPE (%) | Regressão linear vs. Random Forest | -2.3189 | 5.96e-08 | 3.576e-07 |
+| MAPE (%) | KNN vs. SVR (RBF) | 10.7347 | 5.96e-08 | 3.576e-07 |
+| MAPE (%) | KNN vs. Random Forest | -8.8621 | 5.96e-08 | 3.576e-07 |
+| MAPE (%) | SVR (RBF) vs. Random Forest | -19.3663 | 5.96e-08 | 3.576e-07 |
+| MAE | Regressão linear vs. KNN | 4.3206 | 5.96e-08 | 3.576e-07 |
+| MAE | Regressão linear vs. SVR (RBF) | 30.2084 | 5.96e-08 | 3.576e-07 |
+| MAE | Regressão linear vs. Random Forest | -0.1333 | 0.0003291 | 0.0003291 |
+| MAE | KNN vs. SVR (RBF) | 25.5107 | 5.96e-08 | 3.576e-07 |
+| MAE | KNN vs. Random Forest | -4.4518 | 5.96e-08 | 3.576e-07 |
+| MAE | SVR (RBF) vs. Random Forest | -30.1390 | 5.96e-08 | 3.576e-07 |
+| Índice composto | Regressão linear vs. KNN | 50.0000 | 4.526e-06 | 2.263e-05 |
+| Índice composto | Regressão linear vs. SVR (RBF) | 83.3333 | 4.526e-06 | 2.263e-05 |
+| Índice composto | Regressão linear vs. Random Forest | 0.0000 | 0.2059 | 0.2059 |
+| Índice composto | KNN vs. SVR (RBF) | 33.3333 | 5.733e-07 | 3.44e-06 |
+| Índice composto | KNN vs. Random Forest | -50.0000 | 4.526e-06 | 2.263e-05 |
+| Índice composto | SVR (RBF) vs. Random Forest | -83.3333 | 4.526e-06 | 2.263e-05 |
 
 *Diferença mediana na escala da métrica; direção orientada para favorecer o primeiro modelo. Para o índice composto, pontos são diferenças em pontos do índice.*
 

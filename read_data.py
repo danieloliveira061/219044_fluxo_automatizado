@@ -1,9 +1,9 @@
 # -*- coding: utf-8 -*-
-"""Leitura padronizada dos dados: Fungal genome size and ecological strategies (2023).
+"""Leitura padronizada dos dados: Crescimento individual de caules em floresta de Santa Cruz (censos FERP2–FERP3).
 
-Arquivo gerado por automation/prepare_dataset.py em 2026-12-05T11:18:39.134830+00:00.
-Fonte: https://doi.org/10.6084/m9.figshare.20277759.v5
-Alvo: log10_GS
+Arquivo gerado por automation/prepare_dataset.py em 2026-12-06T11:33:10.240751+00:00.
+Fonte: https://datadryad.org/dataset/doi:10.5061/dryad.6q573n64s
+Alvo: dsh3_mean
 """
 
 from pathlib import Path
@@ -12,10 +12,10 @@ import numpy as np
 import pandas as pd
 from sklearn.model_selection import train_test_split
 
-TARGET = 'log10_GS'
-FEATURES = ['Life_style_free-living', 'Life_style_obligate', 'simpleFunct_Insect Pathogen', 'simpleFunct_Lichen Fungi', 'simpleFunct_Plant AMF', 'simpleFunct_Plant Ectomycorrhizal', 'simpleFunct_Plant Endophyte', 'simpleFunct_Plant Necrotrophic Pathogen', 'simpleFunct_Plant Pathogen Mildew', 'simpleFunct_Plant Pathogen Rust', 'simpleFunct_Plant Pathogen Smut', 'simpleFunct_Plant Pathogen undefined', 'simpleFunct_Saprotroph']
-DATASET_NAME = 'Fungal genome size and ecological strategies (2023)'
-SOURCE_URL = 'https://doi.org/10.6084/m9.figshare.20277759.v5'
+TARGET = 'dsh3_mean'
+FEATURES = ['dsh2_mean', 'east_m', 'north_m', 'n_stems_ferp2', 'species_PSEUME', 'species_LITHDE', 'species_QUERPA', 'species_SEQUSE', 'species_QUERAG', 'species_VACCOV', 'species_TOXIDI', 'species_CORYCO', 'species_ARBUME', 'species_LONIHI', 'species_RHAMCA', 'species_RHODOC']
+DATASET_NAME = 'Crescimento individual de caules em floresta de Santa Cruz (censos FERP2–FERP3)'
+SOURCE_URL = 'https://datadryad.org/dataset/doi:10.5061/dryad.6q573n64s'
 
 
 def read_data(path="data/data.csv", test_size=0.25, random_state=42):
